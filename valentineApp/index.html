@@ -5,91 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Valentine's Day!</title>
     <style>
-        body {
-            background-color: #d80000;
-            margin: 0;
-            overflow: hidden;
-            font-family: 'Arial', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            color: white;
-            background-image: url('https://www.transparenttextures.com/patterns/flowers.png');
-        }
-
-        .marquee {
-            position: fixed;
-            width: 100%;
-            background: rgba(0,0,0,0.3);
-            padding: 10px 0;
-            font-size: 24px;
-            font-weight: bold;
-            white-space: nowrap;
-            overflow: hidden;
-            z-index: 100;
-        }
-        .top { top: 0; }
-        .bottom { bottom: 0; }
-
-        .marquee-content {
-            display: inline-block;
-            animation: scroll 15s linear infinite;
-        }
-
-        @keyframes scroll {
-            from { transform: translateX(100%); }
-            to { transform: translateX(-100%); }
-        }
-
-        #ui-box {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 30px;
-            border: 3px solid white;
-            text-align: center;
-            z-index: 10;
-        }
-
+        body { background-color: #d80000; margin: 0; overflow: hidden; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: white; background-image: url('https://www.transparenttextures.com/patterns/flowers.png'); }
+        .marquee { position: fixed; width: 100%; background: rgba(0,0,0,0.3); padding: 10px 0; font-size: 24px; font-weight: bold; white-space: nowrap; overflow: hidden; z-index: 100; }
+        .top { top: 0; } .bottom { bottom: 0; }
+        .marquee-content { display: inline-block; animation: scroll 15s linear infinite; }
+        @keyframes scroll { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+        #ui-box { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 40px; border-radius: 30px; border: 3px solid white; text-align: center; z-index: 10; }
         .btn-container { position: relative; height: 100px; margin-top: 30px; }
-
-        button {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
+        button { padding: 15px 40px; font-size: 1.2rem; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; }
         #yes-btn { background: #ff4d4d; color: white; }
         #no-btn { background: white; color: #d80000; position: absolute; left: 60%; transition: 0.1s; }
-
-        #slideshow {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: #d80000;
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .photo {
-            max-width: 85%;
-            max-height: 80vh;
-            border: 10px solid white;
-            border-radius: 10px;
-            display: none;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
-        }
+        #slideshow { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #d80000; z-index: 1000; justify-content: center; align-items: center; }
+        .photo { max-width: 85%; max-height: 80vh; border: 10px solid white; border-radius: 10px; display: none; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
     </style>
 </head>
 <body>
-
-    <div class="marquee top"><div class="marquee-content">🌹 HAPPY VALENTINE'S DAY 🌹 HAPPY VALENTINE'S DAY 🌹 HAPPY VALENTINE'S DAY 🌹</div></div>
-
+    <div class="marquee top"><div class="marquee-content">🌹 HAPPY VALENTINE'S DAY 🌹 HAPPY VALENTINE'S DAY 🌹</div></div>
     <div id="ui-box">
         <h1>Will you be my Valentine?</h1>
         <div class="btn-container">
@@ -97,26 +28,15 @@
             <button id="no-btn" onmouseover="dodge()" onclick="dodge()">NO</button>
         </div>
     </div>
-
     <div id="slideshow">
-
-    <img src="valentineApp/1.jpg.jpeg" class="photo">
-    <img src="valentineApp/2.jpg.jpeg" class="photo">
-    <img src="valentineApp/3.jpg.jpeg" class="photo">
-    <img src="valentineApp/4.jpg.jpeg" class="photo">
-
+        <img src="1.jpg.jpeg" class="photo">
+        <img src="2.jpg.jpeg" class="photo">
+        <img src="3.jpg.jpeg" class="photo">
+        <img src="4.jpg.jpeg" class="photo">
     </div>
-
-    <div class="marquee bottom"><div class="marquee-content">🌹 I LOVE YOU SO MUCH 🌹 I LOVE YOU SO MUCH 🌹 I LOVE YOU SO MUCH 🌹</div></div>
-
+    <div class="marquee bottom"><div class="marquee-content">🌹 I LOVE YOU SO MUCH 🌹 I LOVE YOU SO MUCH 🌹</div></div>
     <script>
-        function dodge() {
-            const btn = document.getElementById('no-btn');
-            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
-            btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
-            btn.style.position = 'fixed';
-        }
-
+        function dodge() { const btn = document.getElementById('no-btn'); btn.style.left = Math.random() * (window.innerWidth - 100) + 'px'; btn.style.top = Math.random() * (window.innerHeight - 100) + 'px'; btn.style.position = 'fixed'; }
         let current = 0;
         function startShow() {
             document.getElementById('ui-box').style.display = 'none';
@@ -132,5 +52,4 @@
         }
     </script>
 </body>
-
 </html>
